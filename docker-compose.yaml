@@ -1,0 +1,29 @@
+services:
+  qdrant:
+    image: qdrant/qdrant:v1.17
+    container_name: qdrant
+    restart: unless-stopped
+    ports:
+      - "6333:6333" # HTTP API & Web UI
+      - "6334:6334" # gRPC API
+    volumes:
+      - ./data/qdrant:/qdrant/storage
+
+  app:
+    build: .
+    container_name: vector-search
+    restart: unless-stopped
+    depends_on:
+      - qdrant
+    ports:
+      - "8000:8000"
+    environment:
+      QDRANT_URL: http://qdrant:6333
+      # Override via shell env, e.g.
+      #   INSIGHTFACE_PROVIDERS="CUDAExecutionProvider,CPUExecutionProvider" docker compose up
+      INSIGHTFACE_PROVIDERS: ${INSIGHTFACE_PROVIDERS:-CPUExecutionProvider}
+    volumes:
+      # Source images — keep on host so you can swap datasets without rebuilding.
+      - ./images:/app/images
+      # InsightFace model cache — avoids re-downloading ~300MB on every container rebuild.
+      - ./models:/app/models

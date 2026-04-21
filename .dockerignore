@@ -1,0 +1,30 @@
+# VCS
+.git/
+.gitignore
+
+# Python / uv
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Local data (mounted as volumes)
+images/
+data/
+models/
+
+# IDE and editor state
+.vscode/
+.idea/
+.DS_Store
+
+# Project-local scratch
+.superpowers/
+docs/
+tests/
+.python-version
+README.md
+article.md
+document.md
+data/

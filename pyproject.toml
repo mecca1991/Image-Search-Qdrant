@@ -1,0 +1,19 @@
+[project]
+name = "vector-search"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "fastapi>=0.136.0",
+    "fsspec>=2026.3.0",
+    "huggingface-hub>=1.11.0",
+    "insightface>=0.7.3",
+    "jinja2>=3.1.6",
+    "onnxruntime>=1.24.4",
+    "pandas>=3.0.2",
+    "pyarrow>=23.0.1",
+    "python-multipart>=0.0.26",
+    "qdrant-client>=1.17.1",
+    "uvicorn>=0.44.0",
+]

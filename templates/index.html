@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Celebrity Face Search</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <script src="/static/main.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Celebrity Face Search</h1>
+      <p class="subtitle">Vector similarity over 1,000 indexed faces.</p>
+    </header>
+
+    <section class="upload" id="upload-zone" role="button" tabindex="0" aria-label="Upload a PNG or JPG image">
+      <input type="file" id="file-input" accept=".png,.jpg,.jpeg,image/png,image/jpeg" hidden>
+      <p class="upload-copy">Drop a PNG or JPG image, or click to upload.</p>
+    </section>
+
+    <section class="query" id="query-section" hidden>
+      <img id="query-preview" alt="Uploaded image preview">
+    </section>
+
+    <section class="loading" id="loading-section" hidden aria-live="polite">
+      <div class="loading-card" role="status" aria-label="Searching for similar faces">
+        <div class="spinner" aria-hidden="true"></div>
+        <p class="loading-title">Searching for similar faces</p>
+        <p class="loading-copy">Generating the embedding and querying Qdrant for the closest matches.</p>
+      </div>
+    </section>
+
+    <section class="message" id="message-section" hidden aria-live="polite">
+      <div class="message-card" id="message-card"></div>
+    </section>
+
+    <section class="results" id="results-section" hidden>
+      <h2 class="label">Closest matches</h2>
+      <div class="tiles" id="tiles"></div>
+    </section>
+  </main>
+</body>
+</html>
